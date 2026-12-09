@@ -14,7 +14,9 @@ The work is documented as validated engineering case notes focused on observable
 
 ## Featured Lab
 
-### Cisco Cornerstone Lab - Multi-Site Campus and WAN Architecture
+### Cisco Cornerstone Lab: Multi-Site Campus & WAN Architecture
+
+*Design & Validation*
 
 [View Cisco Cornerstone Lab](Cisco-Cornerstone-Lab-Multi-Site-Campus-and-WAN-Architecture/)
 
@@ -23,12 +25,13 @@ A complete multi-site enterprise network demonstrating:
 - Three-tier campus architecture with a redundant distribution pair
 - Rapid-PVST root placement aligned with HSRP gateway ownership
 - Layer 2 and Layer 3 LACP port-channel aggregation
-- OSPF Area 0 with per-SVI cost tuning for preferred and alternate paths
-- Route-based IPsec to a remote branch with eBGP route exchange
-- IP SLA and object tracking driving campus and WAN edge failover
+- OSPF Area 0 with point-to-point transit links and per-SVI cost tuning for preferred and alternate paths
+- Route-based IPsec to a remote branch with summarized eBGP route exchange
+- Filtered redistribution of the branch summary into OSPF through preferred and backup WAN edges
+- Independent failover for distribution uplink, ISP, and tunnel failures
 - Centralized syslog collection and SNMPv3 monitoring
 
-This lab establishes the reference architecture for the repository and demonstrates how Layer 2 forwarding, first-hop redundancy, interior routing, WAN path selection, failure recovery, and monitoring operate together as one system.
+This lab establishes the reference architecture for the repository and demonstrates how Layer 2 forwarding, first-hop redundancy, interior routing, WAN path selection, failure recovery, and monitoring operate together as one system. Design scope and known limitations are documented in the lab.
 
 ---
 
@@ -37,7 +40,7 @@ This lab establishes the reference architecture for the repository and demonstra
 ### Campus Switching and First-Hop Redundancy
 
 - Three-tier access, distribution, and core design
-- VLAN segmentation by traffic function
+- Dedicated VLANs by traffic function
 - Rapid-PVST with deliberate root bridge placement
 - HSRP gateway ownership aligned with spanning tree
 - Layer 2 and Layer 3 LACP port-channel aggregation
@@ -46,17 +49,20 @@ This lab establishes the reference architecture for the repository and demonstra
 ### Routing and Path Selection
 
 - OSPF Area 0 across the campus backbone
+- Point-to-point OSPF transit links
 - Per-SVI OSPF cost tuning for deterministic path preference
 - Preferred and alternate distribution paths
 - Default route propagation through the campus
-- eBGP route exchange between autonomous systems
-- Interaction between interior and exterior routing domains
+- eBGP route exchange between autonomous systems using site summaries
+- Mutual redistribution between OSPF and BGP filtered with prefix-lists and route tags
+- Branch reachability held in OSPF independently of the internet default route
 
 ### WAN and Inter-Site Connectivity
 
 - Route-based IPsec
 - Dual encrypted paths between sites
 - Dynamic routing across encrypted transport
+- Branch path preference through BGP local preference
 - Primary and failover WAN edge paths
 - NAT overload for internet-bound traffic
 - Inter-site traffic excluded from internet NAT
@@ -66,7 +72,8 @@ This lab establishes the reference architecture for the repository and demonstra
 - IP SLA probe design and object tracking
 - HSRP gateway transition during distribution failure
 - OSPF convergence through the alternate distribution path
-- WAN edge failure with automatic default-route relocation
+- Upstream ISP failure with automatic default-route relocation
+- Tunnel failure with branch traffic moving to the backup tunnel while internet traffic stays on the primary edge
 - Tracking decrement sizing verified against standby priority
 - Controlled failure introduction and recovery validation
 
