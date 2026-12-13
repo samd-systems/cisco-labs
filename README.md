@@ -45,6 +45,7 @@ This lab establishes the reference architecture for the repository and demonstra
 - HSRP gateway ownership aligned with spanning tree
 - Layer 2 and Layer 3 LACP port-channel aggregation
 - IP SLA-based HSRP tracking tied to distribution uplink reachability
+- Route-aware HSRP tracking combining IP SLA reachability and default route availability
 
 ### Routing and Path Selection
 
@@ -56,6 +57,7 @@ This lab establishes the reference architecture for the repository and demonstra
 - eBGP route exchange between autonomous systems using site summaries
 - Mutual redistribution between OSPF and BGP filtered with prefix-lists and route tags
 - Branch reachability held in OSPF independently of the internet default route
+- OSPF adjacency failure analysis, including IP MTU mismatch during database exchange
 
 ### WAN and Inter-Site Connectivity
 
@@ -85,6 +87,7 @@ This lab establishes the reference architecture for the repository and demonstra
 - Event correlation across failure conditions
 - Failure sequence reconstruction
 - Dedicated management network separation
+- Packet-level protocol analysis with Wireshark
 
 ---
 
@@ -109,4 +112,4 @@ Each scenario emphasizes verification over configuration. Recovery mechanisms ar
 
 Each incident is documented as a structured engineering case note covering observable symptoms, investigation path, root cause, corrective action, and post-remediation validation.
 
-Incident case studies will be added as they are completed.
+- [Incident – HSRP Retains Active Gateway Ownership After OSPF Default Route Loss on Cisco IOS](Incident-HSRP-Retains-Active-Gateway-Ownership-After-OSPF-Default-Route-Loss-on-Cisco-IOS/)
