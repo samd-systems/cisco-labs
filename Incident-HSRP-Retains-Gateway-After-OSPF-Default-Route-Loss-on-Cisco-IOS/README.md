@@ -1,4 +1,5 @@
 ![Topology](topology.png)
+![Fault Domain](fault-domain.png)
 ![Context](context.png)
 ![Failure](failure.png)
 ![Root Cause](root-cause.png)
