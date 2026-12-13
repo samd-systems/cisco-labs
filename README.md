@@ -112,4 +112,4 @@ Each scenario emphasizes verification over configuration. Recovery mechanisms ar
 
 Each incident is documented as a structured engineering case note covering observable symptoms, investigation path, root cause, corrective action, and post-remediation validation.
 
-- [Incident – HSRP Retains Active Gateway Ownership After OSPF Default Route Loss on Cisco IOS](Incident-HSRP-Retains-Active-Gateway-Ownership-After-OSPF-Default-Route-Loss-on-Cisco-IOS/)
+- [Incident – HSRP Retains Active Gateway Ownership After OSPF Default Route Loss on Cisco IOS](Incident-HSRP-Retains-Gateway-After-OSPF-Default-Route-Loss-on-Cisco-IOS/)
