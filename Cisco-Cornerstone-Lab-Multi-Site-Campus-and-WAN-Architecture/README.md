@@ -50,7 +50,7 @@ LACP provides Layer 2 aggregation between the distribution switches (Po3, forced
 
 ![EtherChannel](etherchannel.png)
 
-All trunks use a dedicated, unused native VLAN (999), and unused access ports are shut down and assigned to a parking VLAN (998).
+All HQ campus Layer 2 trunks use a dedicated, unused native VLAN (999) with explicit allowed VLAN lists. VLANs 1 and 998 are excluded from these trunks. Unused access ports are administratively shut down and assigned to a dedicated parking VLAN (998). Neither VLAN 998 nor VLAN 999 has an SVI. VTP is disabled on the HQ switches, with VLAN configurations managed locally.
 
 ![Trunk Hardening](trunk-hardening.png)
 
@@ -128,8 +128,10 @@ End-to-end testing confirms successful campus-to-branch forwarding across the ro
 - HSRP
 - Layer 2 and Layer 3 LACP
 - PortFast and BPDU Guard
-- Dedicated unused native VLAN on all trunks
-- Unused access ports shut down in a parking VLAN
+- Dedicated unused native VLAN (999)
+- Explicit trunk allowed VLAN lists
+- Unused access ports disabled and isolated in VLAN 998
+- VTP disabled on HQ switches
 - Dedicated management network
 
 ### Routing
@@ -196,7 +198,7 @@ LibreNMS provides centralized device, interface, health, and routing protocol vi
 
 ## Key Takeaways
 
-Resilient design comes down to answering one question at every layer: when this fails, what takes over, and does the network already know? Spanning tree, HSRP, and OSPF each answer that separately. A campus where those answers do not line up can still reach every destination, which is exactly what makes the misalignment hard to catch. Consistency here was deliberate, with each VLAN having one distribution switch that is its root bridge, its active gateway, and its preferred path to the core.
+Resilient design comes down to answering one question at every layer: when this fails, what takes over, and does the network already know? Spanning tree, HSRP, and OSPF each answer that separately. A campus where those answers do not line up can still reach every destination, which is exactly what makes the misalignment hard to catch. Consistency here was deliberate, with each routed campus VLAN having one distribution switch that is its root bridge, its active gateway, and its preferred path to the core.
 
 Sizing matters as much as the mechanism. A tracking decrement has to move the active HSRP priority below the standby peer, and a backup OSPF path has to remain valid while carrying a higher cost than the preferred path. Get either wrong and the feature is configured, running, and doing nothing. That kind of mistake can survive a configuration review.
 
