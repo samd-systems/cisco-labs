@@ -50,6 +50,10 @@ LACP provides Layer 2 aggregation between the distribution switches (Po3, forced
 
 ![EtherChannel](etherchannel.png)
 
+All trunks use a dedicated, unused native VLAN (999), and unused access ports are shut down and assigned to a parking VLAN (998).
+
+![Trunk Hardening](trunk-hardening.png)
+
 ---
 
 ## Interior Routing
@@ -124,6 +128,8 @@ End-to-end testing confirms successful campus-to-branch forwarding across the ro
 - HSRP
 - Layer 2 and Layer 3 LACP
 - PortFast and BPDU Guard
+- Dedicated unused native VLAN on all trunks
+- Unused access ports shut down in a parking VLAN
 - Dedicated management network
 
 ### Routing
