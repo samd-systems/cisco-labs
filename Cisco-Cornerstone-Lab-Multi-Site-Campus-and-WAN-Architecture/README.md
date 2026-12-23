@@ -50,7 +50,7 @@ LACP provides Layer 2 aggregation between the distribution switches (Po3, forced
 
 ![EtherChannel](etherchannel.png)
 
-All HQ campus Layer 2 trunks use a dedicated, unused native VLAN (999) with explicit allowed VLAN lists. VLANs 1 and 998 are excluded from these trunks. Unused access ports are administratively shut down and assigned to a dedicated parking VLAN (998). Neither VLAN 998 nor VLAN 999 has an SVI. VTP is disabled on the HQ switches, with VLAN configurations managed locally.
+All campus and branch Layer 2 trunks use a dedicated, unused native VLAN (999) with explicit allowed VLAN lists. VLANs 1 and 998 are excluded from these trunks. Unused access ports are administratively shut down and assigned to a dedicated parking VLAN (998). Neither VLAN 998 nor VLAN 999 has a Layer 3 gateway. At the branch, VLAN 999 terminates on an 802.1Q native subinterface with no IP address. VTP is disabled on all switches, with VLAN configurations managed locally.
 
 ![Trunk Hardening](trunk-hardening.png)
 
@@ -131,7 +131,7 @@ End-to-end testing confirms successful campus-to-branch forwarding across the ro
 - Dedicated unused native VLAN (999)
 - Explicit trunk allowed VLAN lists
 - Unused access ports disabled and isolated in VLAN 998
-- VTP disabled on HQ switches
+- VTP disabled on all switches
 - Dedicated management network
 
 ### Routing
