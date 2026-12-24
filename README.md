@@ -114,3 +114,4 @@ Each incident is documented as a structured engineering case note covering obser
 
 - [Incident – HSRP Tracking Blind Spot on Cisco IOS](Incident-HSRP-Tracking-Blind-Spot-on-Cisco-IOS/)
 - [Incident – Site-to-Site VPN Traffic Loss from Asymmetric Routing on Cisco IOS](Incident-Site-to-Site-VPN-Traffic-Loss-from-Asymmetric-Routing-on-Cisco-IOS/)
+- [Incident – VLAN Forwarding Failure Across Redundant Campus Uplinks on Cisco IOS](Incident-VLAN-Forwarding-Failure-Across-Redundant-Campus-Uplinks-on-Cisco-IOS/)
